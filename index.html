@@ -182,6 +182,36 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 .weight-empty{text-align:center;padding:22px;color:#858176;font-size:11px}
 @media(max-width:650px){.weight-entry-card,.weight-history-card{padding:16px;border-radius:18px}.weight-fields{grid-template-columns:1fr 1fr}.weight-fields label:first-child{grid-column:span 2}.weight-save-btn{grid-column:span 2}.weight-overview{gap:7px}.weight-metric{padding:12px 9px}.weight-metric span{font-size:9px;min-height:26px}.weight-metric strong{font-size:20px}.weight-history-row{gap:7px;padding:11px 9px}}
 
+
+/* Refined home dashboard */
+.home-dashboard{max-width:1050px;margin:4px auto 25px}
+.home-welcome{display:grid;grid-template-columns:1fr .9fr;min-height:260px;overflow:hidden;border:1px solid #51452d;border-radius:23px;background:linear-gradient(125deg,#191a16,#0d100e);box-shadow:0 18px 45px #0005}
+.home-welcome-copy{padding:30px 32px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.home-kicker{font:9px Manrope,sans-serif;letter-spacing:2px;color:#d5b66f}
+.home-welcome-copy h2{font-size:clamp(28px,4vw,42px);line-height:1.35;margin:13px 0 8px;color:#f6f0df}
+.home-welcome-copy h2 em{font-style:normal;color:#e4c77f}
+.home-welcome-copy p{font-size:12px;color:#aaa698;margin:0}
+.home-start{margin-top:20px;border:0;border-radius:10px;padding:12px 18px;background:linear-gradient(135deg,#f0d99d,#b58c42);color:#17130a;font:700 12px 'IBM Plex Sans Arabic';cursor:pointer}
+.home-start span{font-size:17px;margin-right:8px}
+.home-welcome-image{position:relative;min-height:240px;overflow:hidden}
+.home-welcome-image img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 40%;filter:brightness(.78) saturate(.72)}
+.home-image-shade{position:absolute;inset:0;background:linear-gradient(90deg,#11130f 0%,#11130f55 28%,transparent 80%),linear-gradient(0deg,#08090999,transparent 60%)}
+.home-image-label{position:absolute;bottom:16px;left:17px;color:#f0d99d;font:9px Manrope,sans-serif;letter-spacing:2px}
+.home-section-title{display:flex;justify-content:space-between;align-items:end;margin:24px 3px 12px}
+.home-section-title h3{font-size:18px;margin:6px 0 0;color:#f0e7d2}
+.home-five{font:10px Manrope,sans-serif;letter-spacing:1.5px;color:#cba75d}
+.home-day-list{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.home-day-list button{min-height:94px;text-align:right;border:1px solid #39372c;border-radius:14px;padding:12px;background:linear-gradient(145deg,#1b1c17,#101311);color:#eee5d2;cursor:pointer;display:flex;flex-direction:column;gap:5px;transition:.2s}
+.home-day-list button:active{transform:scale(.98);border-color:#cba75d}
+.home-day-list b{font:10px Manrope,sans-serif;color:#cba75d}
+.home-day-list span{font-size:14px;font-weight:700}
+.home-day-list small{font:9px Manrope,sans-serif;color:#8e8a7d;letter-spacing:1px}
+#home .weight-dashboard{max-width:1050px;margin:0 auto 24px}
+#home .weight-intro{padding:8px 4px 15px}
+#home .weight-entry-card{border-color:#80663a;background:linear-gradient(145deg,#211d14,#111412);box-shadow:0 16px 40px #0005}
+#home .weight-symbol{box-shadow:0 0 22px #cba75d18}
+@media(max-width:800px){.home-welcome{grid-template-columns:1fr;min-height:0}.home-welcome-copy{padding:23px 20px;order:2}.home-welcome-image{min-height:175px;order:1}.home-image-shade{background:linear-gradient(0deg,#11130f70,transparent 65%)}.home-day-list{grid-template-columns:repeat(3,1fr);gap:7px}.home-day-list button{min-height:83px;padding:10px}.home-day-list button:last-child{grid-column:auto}.home-section-title{margin-top:20px}.home-welcome-copy h2{font-size:29px}}
+
 </style></head>
 <body><div class="shell">
 <header><div class="identity"><div class="crest">⚜</div><div><div class="wordmark">ALI</div><div class="word-sub">GOLD STANDARD TRAINING</div></div></div><div class="header-right"><div class="status-pill">✦ TRAIN WITH PURPOSE</div><div class="avatar">A</div></div></header>
@@ -190,6 +220,20 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 <div class="quick-stats"><div class="quick"><div class="quick-icon">✦</div><div><strong id="statDays">05</strong><small>أيام التدريب</small></div></div><div class="quick"><div class="quick-icon">▤</div><div><strong id="statExercises">35</strong><small>تمرين في خطتك</small></div></div><div class="quick"><div class="quick-icon">◉</div><div><strong>03</strong><small>جولات لكل تمرين</small></div></div></div>
 <nav class="navbar"><button class="nav-btn active" data-view="home" onclick="showView('home')">الرئيسية</button><button class="nav-btn" data-view="workout" onclick="showView('workout')">التدريب</button><button class="nav-btn" data-view="profile" onclick="showView('profile')">الإعدادات</button></nav>
 <section class="view active" id="home">
+<div class="home-dashboard">
+  <div class="home-welcome">
+    <div class="home-welcome-copy"><span class="home-kicker">⚜ YOUR PERSONAL TRAINING SPACE</span><h2>اصنع قوتك،<br><em>وسجّل إنجازك.</em></h2><p>كل جولة تقرّبك من هدفك. استمر بانضباط.</p><button class="home-start" onclick="showView('workout')">ابدأ تدريبك <span>←</span></button></div>
+    <div class="home-welcome-image"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1000&q=85" alt="رياضي يتدرب بالأوزان داخل النادي" loading="lazy"><div class="home-image-shade"></div><span class="home-image-label">DISCIPLINE / STRENGTH</span></div>
+  </div>
+  <div class="home-section-title"><div><span class="tiny-label">YOUR TRAINING PROGRAM</span><h3>اختر يومك التدريبي</h3></div><span class="home-five">05 DAYS</span></div>
+  <div class="home-day-list">
+    <button onclick="current='دفع';showView('workout')"><b>01</b><span>دفع</span><small>PUSH</small></button>
+    <button onclick="current='سحب';showView('workout')"><b>02</b><span>سحب</span><small>PULL</small></button>
+    <button onclick="current='رجلين';showView('workout')"><b>03</b><span>رجلين</span><small>LEGS</small></button>
+    <button onclick="current='علوي';showView('workout')"><b>04</b><span>علوي</span><small>UPPER</small></button>
+    <button onclick="current='سفلي';showView('workout')"><b>05</b><span>سفلي</span><small>LOWER</small></button>
+  </div>
+</div>
 <div class="weight-dashboard">
   <div class="weight-intro"><span class="tiny-label">⚜ PERSONAL BODY LOG</span><h2>سجل وزنك، وراقب تطورك.</h2><p>مساحة خاصة لتوثيق وزنك ومتابعة تغيّره مع الوقت.</p></div>
   <div class="weight-entry-card">
