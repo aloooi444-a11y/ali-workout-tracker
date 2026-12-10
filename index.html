@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>ALI | Workout Tracker</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#f5f5f5;font-family:Arial,sans-serif;padding:18px}
+header{text-align:center;padding:20px 0}
+.logo{color:#d5ad55;font-size:13px;letter-spacing:4px}
+h1{font-size:27px;margin:10px 0;color:#e2bd68}
+.sub{color:#999;font-size:13px}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}
+.day{background:#202020;color:#ddd;border:1px solid #383838;border-radius:10px;padding:13px 5px;font-size:14px}
+.day.active{background:#d5ad55;color:#111;border-color:#d5ad55;font-weight:bold}
+.panel{background:#1b1b1b;border:1px solid #333;border-radius:15px;padding:16px;margin-bottom:15px}
+h2{font-size:19px;color:#e2bd68;margin:0 0 15px}
+.exercise{background:#242424;border:1px solid #383838;border-radius:12px;padding:14px;margin-bottom:12px}
+.exercise-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}
+.exercise-name{font-weight:bold;font-size:16px}
+.delete{background:none;border:0;color:#e47777;font-size:18px}
+.set{display:grid;grid-template-columns:45px 1fr 1fr;gap:8px;align-items:center;margin:8px 0}
+.set span{color:#d5ad55;font-size:13px}
+input{width:100%;background:#111;border:1px solid #444;border-radius:8px;padding:11px 7px;color:white;text-align:center;font-size:14px}
+input:focus{outline:1px solid #d5ad55}
+.labels{display:grid;grid-template-columns:45px 1fr 1fr;gap:8px;color:#999;font-size:11px;text-align:center}
+button{cursor:pointer}
+.add{width:100%;padding:14px;background:#d5ad55;color:#111;border:0;border-radius:10px;font-weight:bold;font-size:15px}
+.note{color:#999;font-size:12px;text-align:center;margin-top:16px}
+.status{color:#9bca9b;font-size:12px;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">ALI FITNESS</div>
+ <h1>WORKOUT TRACKER</h1>
+ <div class="sub">رحلتك نحو القوة تبدأ من هنا</div>
+</header>
+
+<div class="days" id="days"></div>
+<div class="panel">
+ <h2 id="dayTitle">تمارين اليوم</h2>
+ <div id="exercises"></div>
+ <button class="add" onclick="addExercise()">＋ إضافة تمرين جديد</button>
+ <div class="status" id="status">يتم حفظ بياناتك تلقائياً</div>
+</div>
+<div class="panel">
+ <h2>📊 ملخص التمرين</h2>
+ <div id="summary" style="color:#bbb;font-size:14px">ابدأ تسجيل أوزانك لمتابعة تقدمك.</div>
+</div>
+<div class="note">ALI WORKOUT TRACKER · YOUR FITNESS JOURNEY</div>
+
+<script>
+const plans={
+ "دفع":["صدر عالي","صدر مستوي","تجميع صدر","أكتاف أمامي دفع","ترايسيس 1","ترايسيس 2","بطن"],
+ "سحب":["ظهر رأسي 1","ظهر رأسي 2","ظهر أفقي","بايسيس 1","بايسيس 2","أكتاف خلفية","سواعد / مثلثات"],
+ "رجلين":["أكتاف جانبي","رجلين سكوات","رجلين أمامية","أرداف","رجل خلفية","بطات جالس","بطن"],
+ "علوي":["صدر عالي","ظهر أفقي","صدر مستوي","ظهر رأسي","أكتاف جانبي","ترايسيس","بايسيس"],
+ "سفلي":["أكتاف جانبي","رجلين مركب (دفع)","رجلين أمامي عزل","رجل خلفية","بطات واقف","سواعد / مثلثات","بطن"]
+};
+let data={};
+try{data=JSON.parse(localStorage.getItem("aliWorkoutData")||"{}")}catch(e){data={}}
+let current="دفع";
+function save(){
+ localStorage.setItem("aliWorkoutData",JSON.stringify(data));
+ document.getElementById("status").textContent="✓ تم حفظ بياناتك تلقائياً";
+ updateSummary();
+}
+function init(){
+ Object.keys(plans).forEach(day=>{
+  if(!data[day])data[day]=plans[day].map(name=>({name,sets:[{weight:"",reps:""},{weight:"",reps:""},{weight:"",reps:""}]}));
+ });
+ save();
+ renderDays();
+ render();
+}
+function renderDays(){
+ const box=document.getElementById("days");
+ box.innerHTML="";
+ Object.keys(plans).forEach(day=>{
+  const b=document.createElement("button");
+  b.className="day"+(current===day?" active":"");
+  b.textContent=day;
+  b.onclick=()=>{current=day;renderDays();render()};
+  box.appendChild(b);
+ });
+}
+function render(){
+ document.getElementById("dayTitle").textContent="تمارين "+current;
+ const box=document.getElementById("exercises");
+ box.innerHTML="";
+ data[current].forEach((ex,i)=>{
+  const card=document.createElement("div");
+  card.className="exercise";
+  const head=document.createElement("div");
+  head.className="exercise-head";
+  const name=document.createElement("div");
+  name.className="exercise-name";
+  name.textContent=ex.name;
+  const del=document.createElement("button");
+  del.className="delete";
+  del.textContent="✕";
+  del.title="حذف التمرين";
+  del.onclick=()=>{if(confirm("هل تريد حذف هذا التمرين؟")){data[current].splice(i,1);save();render()}};
+  head.append(name,del);
+  card.appendChild(head);
+  const labels=document.createElement("div");
+  labels.className="labels";
+  labels.innerHTML="<span>الجولة</span><span>الوزن (كجم)</span><span>العدات</span>";
+  card.appendChild(labels);
+  ex.sets.forEach((s,j)=>{
+   const row=document.createElement("div");
+   row.className="set";
+   const label=document.createElement("span");
+   label.textContent="جولة "+(j+1);
+   const weight=document.createElement("input");
+   weight.type="number";weight.min="0";weight.step="0.5";
+   weight.placeholder="0";weight.value=s.weight;
+   weight.setAttribute("aria-label","وزن الجولة "+(j+1));
+   const reps=document.createElement("input");
+   reps.type="number";reps.min="0";reps.placeholder="0";reps.value=s.reps;
+   reps.setAttribute("aria-label","عدات الجولة "+(j+1));
+   weight.oninput=()=>{s.weight=weight.value;save()};
+   reps.oninput=()=>{s.reps=reps.value;save()};
+   row.append(label,weight,reps);
+   card.appendChild(row);
+  });
+  box.appendChild(card);
+ });
+ updateSummary();
+}
+function addExercise(){
+ const name=prompt("اكتب اسم التمرين الجديد:");
+ if(!name||!name.trim())return;
+ data[current].push({name:name.trim(),sets:[{weight:"",reps:""},{weight:"",reps:""},{weight:"",reps:""}]});
+ save();render();
+}
+function updateSummary(){
+ let count=0,filled=0;
+ Object.values(data).forEach(list=>list.forEach(ex=>{
+  count++;
+  ex.sets.forEach(s=>{if(s.weight!==""||s.reps!=="")filled++});
+ }));
+ document.getElementById("summary").textContent=
+ "عدد التمارين: "+count+" تمرين · الجولات المسجلة: "+filled+" من "+(count*3);
+}
+init();
+</script>
+</body>
+</html>
