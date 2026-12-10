@@ -274,6 +274,27 @@ header{padding:0 2px 18px;border-bottom:1px solid #d5bd7a20}
  #home .weight-intro h2{font-size:19px}
 }
 
+
+/* Motivational training banner */
+.home-motivation{position:relative;min-height:220px;overflow:hidden;border:1px solid #65502d;border-radius:22px;margin:29px 2px 16px;background:#101512;box-shadow:0 18px 45px #0007;isolation:isolate}
+.home-motivation>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:-2;filter:brightness(.58) saturate(.7) contrast(1.1)}
+.home-motivation-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080b09f2 0%,#080b09cf 42%,#080b0960 76%,#080b0920 100%),linear-gradient(0deg,#080b09a8,transparent 65%)}
+.home-motivation-copy{position:relative;max-width:650px;padding:28px 34px 31px}
+.home-motivation-copy>span{font:600 9px Manrope,sans-serif;letter-spacing:2.4px;color:#e2c27b}
+.home-motivation-copy h3{font-size:clamp(25px,4vw,37px);line-height:1.45;margin:12px 0 7px;color:#fff7e7}
+.home-motivation-copy h3 em{font-style:normal;color:#f0d28b}
+.home-motivation-copy p{max-width:480px;color:#d4d0c5;font-size:12px;line-height:1.9;margin:0}
+.home-motivation-mark{position:absolute;left:20px;bottom:16px;color:#f0d28b;font:8px Manrope,sans-serif;letter-spacing:2px}
+@media(max-width:800px){
+ .home-motivation{min-height:210px;margin:23px 0 13px;border-radius:18px}
+ .home-motivation>img{object-position:center}
+ .home-motivation-shade{background:linear-gradient(90deg,#080b09ed 0%,#080b09c9 58%,#080b0950 100%),linear-gradient(0deg,#080b09a8,transparent 70%)}
+ .home-motivation-copy{padding:23px 19px 29px}
+ .home-motivation-copy h3{font-size:25px}
+ .home-motivation-copy p{font-size:10px;max-width:290px}
+ .home-motivation-mark{left:14px;bottom:12px;font-size:7px}
+}
+
 </style></head>
 <body><div class="shell">
 <header><div class="identity"><div class="crest">⚜</div><div><div class="wordmark">ALI</div><div class="word-sub">GOLD STANDARD TRAINING</div></div></div><div class="header-right"><div class="status-pill">✦ TRAIN WITH PURPOSE</div><div class="avatar">A</div></div></header>
@@ -284,7 +305,12 @@ header{padding:0 2px 18px;border-bottom:1px solid #d5bd7a20}
     <div class="home-welcome-copy"><span class="home-kicker">⚜ YOUR PERSONAL TRAINING SPACE</span><h2>اصنع قوتك،<br><em>وسجّل إنجازك.</em></h2><p>كل جولة تقرّبك من هدفك. استمر بانضباط.</p><button class="home-start" onclick="showView('workout')">ابدأ تدريبك <span>←</span></button></div>
     <div class="home-welcome-image"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1000&q=85" alt="رياضي يتدرب بالأوزان داخل النادي" loading="lazy"><div class="home-image-shade"></div><span class="home-image-label">DISCIPLINE / STRENGTH</span></div>
   </div>
-  <div class="home-section-title"><div><span class="tiny-label">YOUR TRAINING PROGRAM</span><h3>اختر يومك التدريبي</h3></div><span class="home-five">05 DAYS</span></div>
+  <div class="home-motivation" role="img" aria-label="رياضي يتدرب بقوة في صالة الأثقال مع عبارة تحفيزية">
+    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1500&q=90" alt="صالة رياضية احترافية وأجهزة أثقال" loading="lazy">
+    <div class="home-motivation-shade"></div>
+    <div class="home-motivation-copy"><span>⚜ DISCIPLINE BUILDS GREATNESS</span><h3>القوة لا تُمنح…<br><em>بل تُصنع كل يوم.</em></h3><p>التزم بخطتك، وتجاوز حدودك، واجعل كل تمرين خطوة نحو نسخة أقوى منك.</p></div>
+    <div class="home-motivation-mark">ALI / PERFORMANCE</div>
+  </div>
   <div class="home-day-list">
     <button onclick="current='دفع';showView('workout')"><b>01</b><span>دفع</span><small>PUSH</small></button>
     <button onclick="current='سحب';showView('workout')"><b>02</b><span>سحب</span><small>PULL</small></button>
