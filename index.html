@@ -89,6 +89,71 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 .training-footnote{text-align:center;padding:17px 0 4px;color:#74796e;font:9px Manrope,sans-serif;letter-spacing:1.4px}
 .training-footnote span{color:#cba75d;padding:0 5px}
 @media(max-width:800px){.training-banner{height:195px;border-radius:17px;margin-bottom:21px}.training-banner-content{right:17px;max-width:78%}.training-banner-content h2{font-size:30px;margin:8px 0 4px}.training-banner-content p{font-size:10px}.training-overline{font-size:8px;letter-spacing:1.3px}.training-live{margin-top:12px;font-size:8px;padding:6px 9px}.training-banner-mark{left:14px;bottom:12px;font-size:14px}.training-heading h2{font-size:18px}.training-heading p{font-size:10px}.training-weekmark{font-size:8px}#workout .training-days .day{min-width:75px;flex:0 0 auto;padding:12px 10px}.training-summary{padding:12px}.training-summary-label{font-size:13px}#workout .training-panel{padding:9px}#workout .exercise{padding:13px 12px}#workout .machine-fields{grid-template-columns:1fr}.training-footnote{font-size:8px}}
+
+/* New editorial training layout: split photo cover + equipment-floor cards */
+#workout.training-view{background:linear-gradient(180deg,#0c100e 0%,#080909 55%);border-radius:22px;padding:0 0 14px}
+.training-cover{display:grid;grid-template-columns:1.12fr .88fr;grid-template-areas:"photo copy";min-height:285px;position:relative;overflow:hidden;border:1px solid #4a432e;border-radius:21px;background:#111713;margin:2px 0 27px;box-shadow:0 18px 42px #0005}
+.training-cover-photo{grid-area:photo;position:relative;min-height:285px;overflow:hidden}
+.training-cover-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 45%,#111713 100%),linear-gradient(0deg,#070a08a8,transparent 40%)}
+.training-cover-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center;filter:brightness(.78) saturate(.72)}
+.cover-photo-tag{position:absolute;z-index:2;bottom:17px;left:17px;border:1px solid #e1c47b77;background:#090a09a8;color:#f2d99b;border-radius:30px;padding:7px 11px;font:9px Manrope,sans-serif;letter-spacing:1.2px;direction:ltr}
+.training-cover-copy{grid-area:copy;display:flex;flex-direction:column;justify-content:center;padding:27px 25px 34px 15px;position:relative;z-index:2}
+.training-cover-copy h2{font-size:clamp(31px,4vw,47px);line-height:1.2;margin:12px 0;color:#f8f3e7}
+.training-cover-copy h2 em{font-style:normal;color:#e3c77f}
+.training-cover-copy p{font-size:12px;line-height:1.8;color:#b7b9ae;margin:0;max-width:270px}
+.cover-stats{display:flex;gap:18px;margin-top:22px}
+.cover-stats span{font:8px Manrope,sans-serif;letter-spacing:1px;color:#9c9d91;display:flex;flex-direction:column;gap:3px}
+.cover-stats b{font:700 17px Manrope,sans-serif;color:#e4c982}
+.cover-signature{position:absolute;bottom:14px;right:23px;color:#b9a16b;font:9px Manrope,sans-serif;letter-spacing:1.8px;z-index:3}
+.training-heading{margin-bottom:12px}
+#workout .training-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;overflow:visible;padding:3px 0 16px}
+#workout .training-days .day{min-width:0;min-height:69px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;border-radius:13px;background:linear-gradient(150deg,#1a211d,#101512);border:1px solid #354139;color:#d0d0c4;font-size:13px}
+#workout .training-days .day small{font-size:8px;letter-spacing:1.4px;color:#879184}
+#workout .training-days .day.active{background:linear-gradient(145deg,#e7d39b,#ad8440);border-color:#f2d996;color:#17150f;box-shadow:0 8px 18px #cba75d30}
+#workout .training-days .day.active small{color:#554321}
+.training-summary{background:linear-gradient(100deg,#202820,#111713);border-color:#3b493d;padding:15px 17px;margin-bottom:14px}
+#workout .training-panel{background:transparent;border:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#workout .exercise{margin:0;padding:15px 14px 13px;border-radius:16px;background:linear-gradient(150deg,#1a211d,#101512);border:1px solid #35443a;box-shadow:0 8px 20px #0002}
+#workout .exercise:before{width:3px;opacity:1}
+#workout .ex-top{align-items:center}
+#workout .ex-top>div{position:relative;padding-right:41px;min-height:35px}
+#workout .ex-top>div:before{content:counter(ali-ex,decimal-leading-zero);position:absolute;right:0;top:0;width:31px;height:31px;border-radius:10px;display:grid;place-items:center;background:#2b3329;border:1px solid #65714c;color:#e8d18e;font:700 10px Manrope,sans-serif}
+#workout #exercises{display:contents;counter-reset:ali-ex}
+#workout .exercise{counter-increment:ali-ex}
+#workout .ex-name{font-size:14px}
+#workout .ex-meta{font-size:9px}
+#workout .muscle-chip{font-size:9px;margin-top:6px}
+#workout .machine-fields{grid-template-columns:1fr;gap:6px;margin:10px 0 7px}
+#workout .edit-field{padding:9px 10px;font-size:11px}
+#workout .set-head,#workout .set-row{grid-template-columns:48px 1fr 1fr;gap:6px}
+#workout .set-head{font-size:9px;margin:10px 0 5px}
+#workout .set-row{margin:6px 0}
+#workout .set-row input{padding:9px 5px;font-size:12px}
+#workout .add-btn,#workout .save-msg{grid-column:1/-1}
+#workout .add-btn{margin-top:2px;padding:13px}
+#workout .save-msg{padding:5px 0}
+@media(max-width:800px){
+#workout.training-view{border-radius:0;margin:0 -1px}
+.training-cover{grid-template-columns:1fr;grid-template-areas:"photo" "copy";min-height:0;margin-bottom:22px;border-radius:17px}
+.training-cover-photo{min-height:160px;height:160px}
+.training-cover-photo:after{background:linear-gradient(0deg,#111713 0%,transparent 58%)}
+.training-cover-copy{padding:0 17px 17px;margin-top:-3px}
+.training-cover-copy h2{font-size:30px;margin:5px 0}
+.training-cover-copy p{font-size:10px}
+.cover-stats{margin-top:12px;gap:22px}
+.cover-stats b{font-size:15px}
+.cover-signature{top:13px;bottom:auto;right:auto;left:13px;font-size:8px}
+.cover-photo-tag{bottom:12px;left:12px;font-size:8px}
+#workout .training-days{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding-bottom:13px}
+#workout .training-days .day{min-height:62px;padding:9px 2px;font-size:11px;border-radius:10px}
+#workout .training-days .day small{font-size:7px;letter-spacing:.6px}
+.training-summary{padding:12px 13px}
+.training-summary-label{font-size:12px}
+#workout .training-panel{grid-template-columns:1fr;gap:10px;padding:0}
+#workout .exercise{padding:13px 12px}
+#workout .machine-fields{grid-template-columns:1fr 1fr}
+#workout .set-head,#workout .set-row{grid-template-columns:52px 1fr 1fr}
+}
 </style></head>
 <body><div class="shell">
 <header><div class="identity"><div class="crest">⚜</div><div><div class="wordmark">ALI</div><div class="word-sub">GOLD STANDARD TRAINING</div></div></div><div class="header-right"><div class="status-pill">✦ TRAIN WITH PURPOSE</div><div class="avatar">A</div></div></header>
@@ -106,7 +171,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 <div class="quick-stats"><div class="quick"><div class="quick-icon">✦</div><div><strong id="statDays">05</strong><small>أيام التدريب</small></div></div><div class="quick"><div class="quick-icon">▤</div><div><strong id="statExercises">35</strong><small>تمرين في خطتك</small></div></div><div class="quick"><div class="quick-icon">◉</div><div><strong>03</strong><small>جولات لكل تمرين</small></div></div></div>
 <nav class="navbar"><button class="nav-btn active" data-view="home" onclick="showView('home')">الرئيسية</button><button class="nav-btn" data-view="workout" onclick="showView('workout')">التدريب</button><button class="nav-btn" data-view="profile" onclick="showView('profile')">الإعدادات</button></nav>
 <section class="view active" id="home"><div class="section-head"><div><h2>مساحة التدريب</h2><p>اختر يومك وابدأ تسجيل إنجازك</p></div><span class="tiny-label">YOUR PLAN / 01</span></div><div class="home-luxury"><div class="lux-card"><div class="lux-icon">⚒</div><b>قوة وانضباط</b><small>كل جولة تقربك من هدفك</small></div><div class="lux-card"><div class="lux-icon">◈</div><b>أداء محسوب</b><small>سجل أوزانك وعدّاتك بدقة</small></div><div class="lux-card"><div class="lux-icon">✧</div><b>تطور مستمر</b><small>حافظ على انتظامك في التدريب</small></div></div><div class="panel"><div class="panel-top"><h3>جدول الأسبوع</h3><span class="counter">5 TRAINING DAYS</span></div><div class="day-grid" id="homeDays"></div><button class="primary-btn" onclick="showView('workout')" style="width:100%">الدخول إلى تمارين اليوم ←</button></div></section>
-<section class="view training-view" id="workout"><div class="training-banner"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1400&q=85" alt="منطقة الأوزان الحرة في النادي" loading="lazy"><div class="training-banner-shade"></div><div class="training-banner-content"><span class="training-overline">⚡ YOUR PERSONAL TRAINING SPACE</span><h2>وقت الجد.</h2><p>ركز على كل تكرار، وسجّل أداءك جولة بجولة.</p><div class="training-live"><i></i> SESSION READY</div></div><div class="training-banner-mark">ALI <b>⚜</b></div></div><div class="training-heading"><div><span class="tiny-label">CHOOSE YOUR SPLIT</span><h2>برنامج التمارين</h2><p>حدد يوم التدريب لعرض تمارينك</p></div><div class="training-weekmark">WEEKLY<br><b>PROGRAM</b></div></div><div class="day-grid training-days" id="days"></div><div class="training-summary"><div class="training-summary-label"><span class="training-dot"></span><span id="dayTitle">تمارين الدفع</span></div><span class="counter" id="exerciseCount">0 EXERCISES</span></div><div class="workout-layout"><main class="training-panel"><div id="exercises"></div><button class="add-btn" onclick="addExercise()">＋ إضافة تمرين جديد</button><div class="save-msg" id="status">يتم حفظ بياناتك تلقائياً على هذا الجهاز</div></main></div><div class="training-footnote">⚜ ALI TRAINING LOG <span>·</span> CONSISTENCY IS EVERYTHING</div></section>
+<section class="view training-view" id="workout"><div class="training-cover"><div class="training-cover-photo"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1500&q=88" alt="صالة حديد احترافية بأجهزة تدريب حقيقية" loading="lazy"><span class="cover-photo-tag">REAL GYM • REAL WORK</span></div><div class="training-cover-copy"><span class="training-overline">⚡ ALI PERFORMANCE CLUB</span><h2>ادخل وضع<br><em>التحدّي.</em></h2><p>خطتك اليومية جاهزة. اختر مجموعتك وابدأ أول جولة.</p><div class="cover-stats"><span><b>05</b> DAYS</span><span><b>03</b> SETS</span><span><b>100%</b> FOCUS</span></div></div><div class="cover-signature">⚜ ALI / TRAINING LOG</div></div><div class="training-heading"><div><span class="tiny-label">CHOOSE YOUR SPLIT</span><h2>برنامج التمارين</h2><p>حدد يوم التدريب لعرض تمارينك</p></div><div class="training-weekmark">WEEKLY<br><b>PROGRAM</b></div></div><div class="day-grid training-days" id="days"></div><div class="training-summary"><div class="training-summary-label"><span class="training-dot"></span><span id="dayTitle">تمارين الدفع</span></div><span class="counter" id="exerciseCount">0 EXERCISES</span></div><div class="workout-layout"><main class="training-panel"><div id="exercises"></div><button class="add-btn" onclick="addExercise()">＋ إضافة تمرين جديد</button><div class="save-msg" id="status">يتم حفظ بياناتك تلقائياً على هذا الجهاز</div></main></div><div class="training-footnote">⚜ ALI TRAINING LOG <span>·</span> CONSISTENCY IS EVERYTHING</div></section>
 
 <section class="view" id="profile"><div class="panel profile-brand"><div class="crest">⚜</div><h2>ALI</h2><p>GOLD STANDARD TRAINING</p><p>تطبيقك الشخصي لمتابعة تمارينك وأوزانك.</p><button class="danger-btn" onclick="resetData()">إعادة بيانات التمارين الافتراضية</button></div></section>
 <nav class="bottom-nav"><button class="active" data-view="home" onclick="showView('home')"><span>⌂</span>الرئيسية</button><button data-view="workout" onclick="showView('workout')"><span>✦</span>التدريب</button><button data-view="profile" onclick="showView('profile')"><span>⚙</span>الإعدادات</button></nav>
