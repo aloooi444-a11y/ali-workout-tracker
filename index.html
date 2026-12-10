@@ -1,58 +1,43 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111111">
-<title>ALI | Workout Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b0b">
+<title>⚜ ALI | Elite Workout</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101010;color:#f5f5f5;font-family:Arial,sans-serif;padding:18px}
-header{text-align:center;padding:20px 0}
-.logo{color:#d5ad55;font-size:13px;letter-spacing:4px}
-h1{font-size:27px;margin:10px 0;color:#e2bd68}
-.sub{color:#999;font-size:13px}
-.days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}
-.day{background:#202020;color:#ddd;border:1px solid #383838;border-radius:10px;padding:13px 5px;font-size:14px}
-.day.active{background:#d5ad55;color:#111;border-color:#d5ad55;font-weight:bold}
-.panel{background:#1b1b1b;border:1px solid #333;border-radius:15px;padding:16px;margin-bottom:15px}
-h2{font-size:19px;color:#e2bd68;margin:0 0 15px}
-.exercise{background:#242424;border:1px solid #383838;border-radius:12px;padding:14px;margin-bottom:12px}
-.exercise-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}
-.exercise-name{font-weight:bold;font-size:16px}
-.delete{background:none;border:0;color:#e47777;font-size:18px}
-.set{display:grid;grid-template-columns:45px 1fr 1fr;gap:8px;align-items:center;margin:8px 0}
-.set span{color:#d5ad55;font-size:13px}
-input{width:100%;background:#111;border:1px solid #444;border-radius:8px;padding:11px 7px;color:white;text-align:center;font-size:14px}
-input:focus{outline:1px solid #d5ad55}
-.labels{display:grid;grid-template-columns:45px 1fr 1fr;gap:8px;color:#999;font-size:11px;text-align:center}
-button{cursor:pointer}
-.add{width:100%;padding:14px;background:#d5ad55;color:#111;border:0;border-radius:10px;font-weight:bold;font-size:15px}
-.note{color:#999;font-size:12px;text-align:center;margin-top:16px}
-.status{color:#9bca9b;font-size:12px;text-align:center;margin-top:10px}
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090b0b;--panel:#111615;--panel2:#171e1b;--line:#29342e;--gold:#d9b66c;--gold2:#f0d99e;--muted:#94a097;--white:#f4f3ed;--green:#9fc5a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#27352c 0,transparent 48%),var(--bg);color:var(--white);font-family:'IBM Plex Sans Arabic',Arial,sans-serif;min-height:100vh;padding:20px 16px 42px}
+.app{max-width:1040px;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.crest{width:48px;height:48px;border:1px solid #806b40;border-radius:15px;display:grid;place-items:center;color:var(--gold2);font-size:28px;background:linear-gradient(145deg,#2a2a20,#121713);box-shadow:0 8px 25px #0008}.brand-name{font:800 20px Manrope,sans-serif;letter-spacing:3px;color:var(--gold2)}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}.live{font-size:11px;color:var(--green);border:1px solid #34483a;border-radius:30px;padding:8px 12px;background:#132018}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:stretch;margin-bottom:20px}.hero-copy,.anatomy-hero{border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,#18211c,#101513 70%);overflow:hidden;position:relative}.hero-copy{padding:27px 28px;display:flex;flex-direction:column;justify-content:center}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;font-family:Manrope,sans-serif}.hero h1{font:800 clamp(27px,5vw,43px) Manrope,sans-serif;line-height:1.1;margin:13px 0 8px;letter-spacing:1px}.hero h1 span{color:var(--gold2)}.hero p{color:#aeb9b0;margin:0;font-size:14px}.hero-stats{display:flex;gap:25px;margin-top:23px}.stat strong{display:block;color:var(--gold2);font:700 21px Manrope,sans-serif}.stat small{color:var(--muted);font-size:11px}.anatomy-hero{min-height:210px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,#39463b,#111713 72%)}.anatomy-hero:after{content:'ANATOMY • TRAIN • PROGRESS';position:absolute;bottom:13px;font:10px Manrope,sans-serif;letter-spacing:2px;color:#bca36d}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}.section-head h2{font-size:17px;margin:0}.section-head span{font-size:11px;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:16px}.day{border:1px solid var(--line);border-radius:14px;background:#111714;color:#b7c0b8;padding:13px 5px;font:600 13px 'IBM Plex Sans Arabic';cursor:pointer;transition:.2s}.day small{display:block;font:10px Manrope,sans-serif;color:#78867b;margin-top:5px}.day.active{background:linear-gradient(135deg,#e4c77f,#b9944e);border-color:#e4c77f;color:#151710;box-shadow:0 8px 22px #d9b66c25}.day.active small{color:#554526}
+.content{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}.main-panel,.side-panel{background:linear-gradient(160deg,#151c18,#101513);border:1px solid var(--line);border-radius:21px;padding:18px}.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.panel-title h2{font-size:18px;margin:0}.count{font:11px Manrope,sans-serif;color:var(--gold);background:#29261b;border:1px solid #4d4229;border-radius:20px;padding:6px 10px}
+.exercise{border:1px solid #2c3730;background:linear-gradient(145deg,#1a221e,#141a17);border-radius:17px;padding:15px;margin-bottom:12px}.ex-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.ex-name{font-size:15px;font-weight:700}.ex-sub{font-size:11px;color:var(--muted);margin-top:4px}.target{display:inline-flex;margin-top:9px;font-size:10px;color:var(--gold2);background:#302a1c;border:1px solid #4d422a;padding:4px 9px;border-radius:20px}.delete{background:transparent;border:0;color:#bd7770;font-size:17px;cursor:pointer;padding:2px 6px}
+.set-head,.set-row{display:grid;grid-template-columns:54px 1fr 1fr;gap:8px;align-items:center;text-align:center}.set-head{font-size:10px;color:#859188;margin:14px 0 7px}.set-row{margin:7px 0}.set-label{font:600 11px Manrope,sans-serif;color:var(--gold)}.set-row input{width:100%;min-width:0;background:#0d1210;border:1px solid #344039;border-radius:10px;padding:10px 7px;color:white;text-align:center;font:600 13px Manrope,sans-serif}.set-row input:focus{outline:1px solid var(--gold);border-color:var(--gold)}input::placeholder{color:#657168}
+.add{width:100%;border:1px dashed #76643d;border-radius:13px;background:#242319;color:var(--gold2);padding:13px;font:600 13px 'IBM Plex Sans Arabic';cursor:pointer;margin-top:3px}.summary-card{padding:15px;border-radius:15px;background:#0e1411;border:1px solid #2b3830;margin-bottom:12px}.summary-card strong{font:700 25px Manrope,sans-serif;color:var(--gold2)}.summary-card small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.progress-track{height:7px;background:#29332c;border-radius:20px;overflow:hidden;margin-top:12px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#a98a4e,#f0d99e);border-radius:20px;transition:width .25s}.side-title{font-size:14px;margin:0 0 12px}.anatomy-box{border:1px solid #2e3b32;border-radius:15px;background:radial-gradient(circle at 50% 35%,#2d3a30,#101713 75%);padding:12px;text-align:center}.anatomy-box svg{width:100%;height:210px;display:block}.anatomy-caption{font-size:11px;color:var(--gold2);margin-top:5px}.muscle-key{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.muscle-key span{font-size:10px;border:1px solid #39463d;border-radius:20px;padding:5px 8px;color:#b7c2b9}.save-status{text-align:center;color:var(--green);font-size:11px;margin-top:13px}.footer{text-align:center;color:#647168;font:10px Manrope,sans-serif;letter-spacing:2px;margin-top:24px}
+@media(max-width:760px){body{padding:13px 12px 30px}.hero{grid-template-columns:1fr}.hero-copy{padding:22px}.anatomy-hero{min-height:160px}.anatomy-hero svg{height:155px}.content{grid-template-columns:1fr}.side-panel{order:-1}.anatomy-box svg{height:175px}.days{gap:5px}.day{font-size:12px;padding:11px 2px}.day small{font-size:9px}.main-panel,.side-panel{padding:14px}.topbar{margin-bottom:17px}}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">ALI FITNESS</div>
- <h1>WORKOUT TRACKER</h1>
- <div class="sub">رحلتك نحو القوة تبدأ من هنا</div>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="crest">⚜️</div><div><div class="brand-name">ALI</div><div class="brand-sub">ELITE FITNESS CLUB</div></div></div>
+ <div class="live">● YOUR TRAINING SPACE</div>
 </header>
-
+<section class="hero">
+ <div class="hero-copy"><div class="eyebrow">DISCIPLINE · STRENGTH · RESULTS</div><h1>BUILD YOUR<br><span>BEST VERSION.</span></h1><p>كل جولة تقرّبك من هدفك. سجّل أداءك وراقب تطورك.</p><div class="hero-stats"><div class="stat"><strong>05</strong><small>أيام التدريب</small></div><div class="stat"><strong>03</strong><small>جولات لكل تمرين</small></div><div class="stat"><strong>100%</strong><small>تركيزك يصنع الفرق</small></div></div></div>
+ <div class="anatomy-hero"><svg viewBox="0 0 360 220" role="img" aria-label="رسم تشريحي لعضلات الجسم"><defs><linearGradient id="skin" x1="0" x2="1"><stop stop-color="#7b8979"/><stop offset=".5" stop-color="#c1b89a"/><stop offset="1" stop-color="#657667"/></linearGradient></defs><g fill="url(#skin)" stroke="#d7c9a5" stroke-width="1.2" opacity=".92"><circle cx="180" cy="28" r="17"/><path d="M165 49 Q145 48 130 62 L108 100 Q103 110 112 115 L122 111 L145 79 L151 117 L143 178 Q141 193 155 195 L168 145 L180 132 L192 145 L205 195 Q219 193 217 178 L209 117 L215 79 L238 111 L248 115 Q257 110 252 100 L230 62 Q215 48 195 49Z"/><path d="M165 48 L180 59 L195 48 L201 84 L180 104 L159 84Z" fill="#b89c6b"/><path d="M151 78 Q164 72 178 83 L174 111 L151 104Z" fill="#a85f4d"/><path d="M182 83 Q196 72 209 78 L209 104 L186 111Z" fill="#a85f4d"/><path d="M158 111 L178 112 L177 141 L160 143Z" fill="#a85f4d"/><path d="M182 112 L202 111 L200 143 L183 141Z" fill="#a85f4d"/><path d="M145 180 L164 181 L158 217 L143 217Z"/><path d="M196 181 L215 180 L217 217 L202 217Z"/></g><g fill="none" stroke="#ead9ae" stroke-width="1" opacity=".55"><path d="M180 60V132M151 105L180 116L209 105M160 144L180 151L200 144"/></g></svg></div>
+</section>
+<div class="section-head"><h2>برنامجك التدريبي</h2><span>اختر يوم التمرين</span></div>
 <div class="days" id="days"></div>
-<div class="panel">
- <h2 id="dayTitle">تمارين اليوم</h2>
- <div id="exercises"></div>
- <button class="add" onclick="addExercise()">＋ إضافة تمرين جديد</button>
- <div class="status" id="status">يتم حفظ بياناتك تلقائياً</div>
+<div class="content">
+ <main class="main-panel"><div class="panel-title"><h2 id="dayTitle">تمارين الدفع</h2><span class="count" id="exerciseCount">0 EXERCISES</span></div><div id="exercises"></div><button class="add" onclick="addExercise()">＋ إضافة تمرين جديد</button><div class="save-status" id="status">يتم حفظ بياناتك تلقائياً على هذا الجهاز</div></main>
+ <aside class="side-panel"><h3 class="side-title">خريطة العضلات المستهدفة</h3><div class="anatomy-box"><svg viewBox="0 0 220 250" role="img" aria-label="رسم توضيحي لمجموعات العضلات"><defs><linearGradient id="bodytone" x1="0" x2="1"><stop stop-color="#59695c"/><stop offset=".5" stop-color="#c3b99d"/><stop offset="1" stop-color="#59695c"/></linearGradient></defs><g fill="url(#bodytone)" stroke="#c7c0a9" stroke-width="1.1"><circle cx="110" cy="24" r="15"/><path d="M96 43 Q80 42 69 55 L48 91 Q44 100 53 105 L61 102 L82 70 L85 119 L77 177 Q75 189 88 191 L102 143 L110 132 L118 143 L132 191 Q145 189 143 177 L135 119 L138 70 L159 102 L167 105 Q176 100 172 91 L151 55 Q140 42 124 43Z"/><path d="M88 189 L105 190 L99 246 L84 246Z"/><path d="M115 190 L132 189 L136 246 L121 246Z"/></g><g id="muscleGlow" fill="#d9b66c" opacity=".88"><path d="M82 66 Q96 57 107 72 L104 98 L83 91Z"/><path d="M113 72 Q124 57 138 66 L137 91 L116 98Z"/></g><g fill="none" stroke="#e7ddc3" stroke-width=".8" opacity=".55"><path d="M110 43V132M85 119L110 126L135 119M101 145L110 150L119 145"/></g></svg><div class="anatomy-caption" id="muscleCaption">العضلة المستهدفة تظهر هنا</div></div><div class="muscle-key" id="muscleTags"><span>صدر</span><span>أكتاف</span><span>ذراع</span></div><div class="section-head" style="margin-top:20px"><h2>ملخص إنجازك</h2><span>LIVE</span></div><div class="summary-card"><strong id="totalExercises">0</strong><small>إجمالي التمارين في البرنامج</small></div><div class="summary-card"><strong id="filledSets">0 / 0</strong><small>الجولات التي سجلت بياناتها</small><div class="progress-track"><div class="progress-fill" id="progress"></div></div></div></aside>
 </div>
-<div class="panel">
- <h2>📊 ملخص التمرين</h2>
- <div id="summary" style="color:#bbb;font-size:14px">ابدأ تسجيل أوزانك لمتابعة تقدمك.</div>
+<div class="footer">⚜ ALI WORKOUT TRACKER · TRAIN WITH PURPOSE</div>
 </div>
-<div class="note">ALI WORKOUT TRACKER · YOUR FITNESS JOURNEY</div>
-
 <script>
 const plans={
  "دفع":["صدر عالي","صدر مستوي","تجميع صدر","أكتاف أمامي دفع","ترايسيس 1","ترايسيس 2","بطن"],
@@ -61,92 +46,18 @@ const plans={
  "علوي":["صدر عالي","ظهر أفقي","صدر مستوي","ظهر رأسي","أكتاف جانبي","ترايسيس","بايسيس"],
  "سفلي":["أكتاف جانبي","رجلين مركب (دفع)","رجلين أمامي عزل","رجل خلفية","بطات واقف","سواعد / مثلثات","بطن"]
 };
-let data={};
-try{data=JSON.parse(localStorage.getItem("aliWorkoutData")||"{}")}catch(e){data={}}
+const dayMeta={"دفع":"PUSH","سحب":"PULL","رجلين":"LEGS","علوي":"UPPER","سفلي":"LOWER"};
+let data={};try{data=JSON.parse(localStorage.getItem("aliWorkoutData")||"{}")}catch(e){data={}}
 let current="دفع";
-function save(){
- localStorage.setItem("aliWorkoutData",JSON.stringify(data));
- document.getElementById("status").textContent="✓ تم حفظ بياناتك تلقائياً";
- updateSummary();
-}
-function init(){
- Object.keys(plans).forEach(day=>{
-  if(!data[day])data[day]=plans[day].map(name=>({name,sets:[{weight:"",reps:""},{weight:"",reps:""},{weight:"",reps:""}]}));
- });
- save();
- renderDays();
- render();
-}
-function renderDays(){
- const box=document.getElementById("days");
- box.innerHTML="";
- Object.keys(plans).forEach(day=>{
-  const b=document.createElement("button");
-  b.className="day"+(current===day?" active":"");
-  b.textContent=day;
-  b.onclick=()=>{current=day;renderDays();render()};
-  box.appendChild(b);
- });
-}
-function render(){
- document.getElementById("dayTitle").textContent="تمارين "+current;
- const box=document.getElementById("exercises");
- box.innerHTML="";
- data[current].forEach((ex,i)=>{
-  const card=document.createElement("div");
-  card.className="exercise";
-  const head=document.createElement("div");
-  head.className="exercise-head";
-  const name=document.createElement("div");
-  name.className="exercise-name";
-  name.textContent=ex.name;
-  const del=document.createElement("button");
-  del.className="delete";
-  del.textContent="✕";
-  del.title="حذف التمرين";
-  del.onclick=()=>{if(confirm("هل تريد حذف هذا التمرين؟")){data[current].splice(i,1);save();render()}};
-  head.append(name,del);
-  card.appendChild(head);
-  const labels=document.createElement("div");
-  labels.className="labels";
-  labels.innerHTML="<span>الجولة</span><span>الوزن (كجم)</span><span>العدات</span>";
-  card.appendChild(labels);
-  ex.sets.forEach((s,j)=>{
-   const row=document.createElement("div");
-   row.className="set";
-   const label=document.createElement("span");
-   label.textContent="جولة "+(j+1);
-   const weight=document.createElement("input");
-   weight.type="number";weight.min="0";weight.step="0.5";
-   weight.placeholder="0";weight.value=s.weight;
-   weight.setAttribute("aria-label","وزن الجولة "+(j+1));
-   const reps=document.createElement("input");
-   reps.type="number";reps.min="0";reps.placeholder="0";reps.value=s.reps;
-   reps.setAttribute("aria-label","عدات الجولة "+(j+1));
-   weight.oninput=()=>{s.weight=weight.value;save()};
-   reps.oninput=()=>{s.reps=reps.value;save()};
-   row.append(label,weight,reps);
-   card.appendChild(row);
-  });
-  box.appendChild(card);
- });
- updateSummary();
-}
-function addExercise(){
- const name=prompt("اكتب اسم التمرين الجديد:");
- if(!name||!name.trim())return;
- data[current].push({name:name.trim(),sets:[{weight:"",reps:""},{weight:"",reps:""},{weight:"",reps:""}]});
- save();render();
-}
-function updateSummary(){
- let count=0,filled=0;
- Object.values(data).forEach(list=>list.forEach(ex=>{
-  count++;
-  ex.sets.forEach(s=>{if(s.weight!==""||s.reps!=="")filled++});
- }));
- document.getElementById("summary").textContent=
- "عدد التمارين: "+count+" تمرين · الجولات المسجلة: "+filled+" من "+(count*3);
-}
+function freshExercise(name){return {name,sets:[{weight:"",reps:""},{weight:"",reps:""},{weight:"",reps:""}]}}
+function normalize(){Object.keys(plans).forEach(day=>{if(!Array.isArray(data[day]))data[day]=plans[day].map(freshExercise);data[day]=data[day].map(ex=>({name:ex.name||"تمرين جديد",sets:[0,1,2].map(i=>ex.sets&&ex.sets[i]?{weight:ex.sets[i].weight??"",reps:ex.sets[i].reps??""}:{weight:"",reps:""})}))})}
+function save(){localStorage.setItem("aliWorkoutData",JSON.stringify(data));document.getElementById("status").textContent="✓ تم حفظ بياناتك تلقائياً";updateSummary()}
+function init(){normalize();save();renderDays();render()}
+function renderDays(){const box=document.getElementById("days");box.innerHTML="";Object.keys(plans).forEach(day=>{const b=document.createElement("button");b.className="day"+(current===day?" active":"");b.innerHTML=day+"<small>"+dayMeta[day]+"</small>";b.onclick=()=>{current=day;renderDays();render()};box.appendChild(b)})}
+function targetFor(name){const n=name.toLowerCase();if(/صدر/.test(n))return "عضلات الصدر";if(/ظهر/.test(n))return "عضلات الظهر";if(/أكتاف|كتف/.test(n))return "عضلات الكتف";if(/ترايسيس/.test(n))return "العضلة ثلاثية الرؤوس";if(/بايسيس/.test(n))return "العضلة ذات الرأسين";if(/رجل|سكوات|أرداف|بطات/.test(n))return "عضلات الجزء السفلي";if(/بطن/.test(n))return "عضلات البطن";if(/سواعد|مثلثات/.test(n))return "الساعد والقبضة";return "المجموعة العضلية حسب التمرين"}
+function render(){document.getElementById("dayTitle").textContent="تمارين "+current;document.getElementById("exerciseCount").textContent=data[current].length+" EXERCISES";const box=document.getElementById("exercises");box.innerHTML="";data[current].forEach((ex,i)=>{const card=document.createElement("article");card.className="exercise";const head=document.createElement("div");head.className="ex-top";const info=document.createElement("div");const name=document.createElement("div");name.className="ex-name";name.textContent=ex.name;const sub=document.createElement("div");sub.className="ex-sub";sub.textContent="3 جولات تدريبية · سجّل الوزن والعدات";const target=document.createElement("span");target.className="target";target.textContent="◎ "+targetFor(ex.name);info.append(name,sub,target);const del=document.createElement("button");del.className="delete";del.textContent="×";del.title="حذف التمرين";del.onclick=()=>{if(confirm("هل تريد حذف هذا التمرين؟")){data[current].splice(i,1);save();render()}};head.append(info,del);card.appendChild(head);const labels=document.createElement("div");labels.className="set-head";labels.innerHTML="<span>الجولة</span><span>الوزن (كجم)</span><span>العدات</span>";card.appendChild(labels);ex.sets.forEach((s,j)=>{const row=document.createElement("div");row.className="set-row";const label=document.createElement("span");label.className="set-label";label.textContent="0"+(j+1);const weight=document.createElement("input");weight.type="number";weight.min="0";weight.step=".5";weight.placeholder="0";weight.value=s.weight;weight.setAttribute("aria-label","وزن الجولة "+(j+1));const reps=document.createElement("input");reps.type="number";reps.min="0";reps.placeholder="0";reps.value=s.reps;reps.setAttribute("aria-label","عدات الجولة "+(j+1));weight.oninput=()=>{s.weight=weight.value;save()};reps.oninput=()=>{s.reps=reps.value;save()};row.append(label,weight,reps);card.appendChild(row)});box.appendChild(card)});document.getElementById("muscleCaption").textContent=targetFor(data[current][0]?.name||current);document.getElementById("muscleTags").innerHTML="<span>"+current+"</span><span>"+(data[current].length?"عضلات مستهدفة":"أضف تمريناً")+"</span><span>3 جولات</span>";updateSummary()}
+function addExercise(){const name=prompt("اكتب اسم التمرين الجديد:");if(!name||!name.trim())return;data[current].push(freshExercise(name.trim()));save();render()}
+function updateSummary(){let count=0,filled=0;Object.values(data).forEach(list=>list.forEach(ex=>{count++;ex.sets.forEach(s=>{if(s.weight!==""||s.reps!=="")filled++})}));document.getElementById("totalExercises").textContent=count;document.getElementById("filledSets").textContent=filled+" / "+(count*3);document.getElementById("progress").style.width=(count?filled/(count*3)*100:0)+"%"}
 init();
 </script>
 </body>
