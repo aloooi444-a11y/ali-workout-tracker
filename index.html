@@ -46,7 +46,7 @@ function makeDayButtons(id){const box=document.getElementById(id);box.innerHTML=
 function machineInfo(name){
  if(/صدر عالي/.test(name))return {type:"incline",en:"INCLINE CHEST PRESS",ar:"جهاز ضغط الصدر العلوي"};
  if(/تجميع صدر/.test(name))return {type:"fly",en:"PEC DECK",ar:"جهاز تفتيح الصدر"};
- if(/صدر مستوي|صدر/.test(name))return {type:"press",en:"CHEST PRESS",ar:"جهاز ضغط الصدر"};
+ if(/صدر مستوي|صدر/.test(name))return {type:"flat",en:"FLAT CHEST PRESS",ar:"جهاز ضغط الصدر المستوي"};
  if(/ظهر رأسي/.test(name))return {type:"pull",en:"LAT PULLDOWN",ar:"جهاز السحب العلوي"};
  if(/ظهر أفقي/.test(name))return {type:"row",en:"SEATED CABLE ROW",ar:"جهاز التجديف جالساً"};
  if(/أكتاف/.test(name))return {type:"shoulder",en:"SHOULDER PRESS",ar:"جهاز ضغط الكتف"};
@@ -62,6 +62,7 @@ function machineInfo(name){
 function machinePhoto(type){
  const photos={
   press:"https://cdn-live.powerhouse-fitness.co.uk/pictures/lifefitness/single_station_machines/SESS4175/life-fitness-insignia-chest-press_1600.png",
+   flat:"https://shop.lifefitness.com/cdn/shop/files/insignia-series-chest-press-1000x1000.jpg?v=1748945164&width=1000",
    incline:"https://shop.lifefitness.com/cdn/shop/files/hammer-strength-incline-press-charcoal-black-1000x1000.jpg?v=1748945164&width=1000",
   pull:"https://img.archiexpo.com/images_ae/photo-g/5169-17814798.jpg",
   row:"https://powersystems.com/cdn/shop/files/48150.jpg?v=1739433600&width=1946",
