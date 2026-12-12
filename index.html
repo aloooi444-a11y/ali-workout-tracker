@@ -300,7 +300,7 @@ header{padding:0 2px 18px;border-bottom:1px solid #d5bd7a20}
 
 /* Exercise coaching cards */
 .exercise-guide{display:grid;grid-template-columns: minmax(110px, .72fr) minmax(0,1.5fr);gap:13px;margin:13px 0 12px;padding:10px;border:1px solid #4b432e;border-radius:13px;background:linear-gradient(120deg,#171b17,#101411)}
-.exercise-guide-photo{width:100%;min-height:130px;height:100%;max-height:170px;object-fit:cover;border-radius:9px;filter:brightness(.78) saturate(.78);background:#20251f}
+.exercise-guide-photo{width:100%;min-height:130px;height:100%;max-height:170px;object-fit:cover;object-position:center;border-radius:9px;filter:brightness(.92) saturate(.95) contrast(1.04);background:#20251f}
 .exercise-guide-copy{min-width:0}
 .exercise-guide-kicker{font:9px Manrope,sans-serif;letter-spacing:1.3px;color:#d8ba70}
 .exercise-guide-copy h4{font-size:13px;margin:5px 0;color:#f4e7c9}
@@ -426,26 +426,19 @@ const exerciseGuides={
 function getExerciseGuide(name){return exerciseGuides[name]||{muscle:"حسب نوع التمرين",equipment:"اختر الجهاز المناسب للحركة",how:"ابدأ بوزن خفيف، وثبّت وضعية الجسم، ونفّذ الحركة بمدى مريح وبسرعة متحكم بها. أوقف التمرين إذا ظهر ألم حاد.",cue:"الأداء الصحيح أهم من زيادة الوزن.",photo:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80"}}
 function getExercisePhoto(name){
 const n=String(name||"");
-const commons=(file)=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file)+"?width=900";
-if(n.includes("صدر عالي")||n.includes("صدر مستوي"))return commons("Girl doing chest press machine exercise.jpg");
-if(n.includes("تجميع صدر"))return commons("Girl doing chest press machine exercise.jpg");
-if(n.includes("أكتاف أمامي"))return commons("ShoulderPressMachineExercise.JPG");
-if(n.includes("أكتاف خلفية"))return commons("Fitness model shoulder exercise weight training (32004749753).jpg");
-if(n.includes("أكتاف جانبي"))return commons("Fitness model shoulder exercise weight training (32004749033).jpg");
-if(n.includes("ترايسيس"))return commons("Triceps pushdown with rope and cable 2.svg");
-if(n.includes("ظهر رأسي"))return commons("Back Pull down.jpg");
-if(n.includes("ظهر أفقي"))return commons("Woman using a seated cable row machine at the gym.jpg");
-if(n.includes("بايسيس"))return commons("Young woman doing biceps curls with dumbbell at home closeup, back view.jpg");
-if(n.includes("رجلين أمامية")||n.includes("رجلين أمامي"))return commons("LegExtensionMachineExercise.JPG");
-if(n.includes("رجل خلفية"))return commons("LyingLegCurlMachineExercise.JPG");
-if(n.includes("رجلين سكوات")||n.includes("رجلين مركب"))return commons("Gym Leg Press Machine.jpg");
-if(n.includes("أرداف"))return commons("Athlete blonde girl doing leg and body exercise on machine.jpg");
-if(n.includes("بطات جالس"))return commons("Seated leg curl 1.svg");
-if(n.includes("بطات واقف"))return commons("Standing leg curls 1.svg");
-if(n.includes("بطن"))return commons("Floor crunch");
-return "";
+const pexels=(id)=>"https://images.pexels.com/photos/"+id+"/pexels-photo-"+id+".jpeg?auto=compress&cs=tinysrgb&w=1000";
+if(n.includes("صدر عالي")||n.includes("صدر مستوي")||n.includes("تجميع صدر"))return pexels("5327556");
+if(n.includes("أكتاف أمامي")||n.includes("أكتاف جانبي")||n.includes("أكتاف خلفية"))return pexels("4164773");
+if(n.includes("ترايسيس"))return pexels("17883721");
+if(n.includes("ظهر رأسي"))return pexels("12203215");
+if(n.includes("ظهر أفقي"))return pexels("3838700");
+if(n.includes("بايسيس"))return pexels("17959564");
+if(n.includes("رجلين أمامية")||n.includes("رجلين أمامي")||n.includes("رجل خلفية"))return pexels("19722966");
+if(n.includes("رجلين سكوات")||n.includes("رجلين مركب")||n.includes("أرداف")||n.includes("بطات"))return pexels("5799855");
+if(n.includes("بطن"))return pexels("5327486");
+return pexels("5327486");
 }
-function buildExerciseGuide(name){const g=getExerciseGuide(name);const wrap=document.createElement("section");wrap.className="exercise-guide";const img=document.createElement("img");img.className="exercise-guide-photo";const exactPhoto=getExercisePhoto(name);img.alt="صورة التمرين المطابقة: "+name;img.loading="lazy";if(exactPhoto){img.src=exactPhoto;img.onerror=()=>{img.style.display="none";const note=document.createElement("div");note.className="exercise-photo-missing";note.textContent="تعذر تحميل صورة هذا التمرين من المصدر";wrap.insertBefore(note,copy);};}else{img.style.display="none";}const copy=document.createElement("div");copy.className="exercise-guide-copy";const kicker=document.createElement("div");kicker.className="exercise-guide-kicker";kicker.textContent="EXERCISE GUIDE · شرح التمرين";const title=document.createElement("h4");title.textContent="العضلة المستهدفة: "+g.muscle;const equipment=document.createElement("p");equipment.textContent="الجهاز: "+g.equipment;const how=document.createElement("p");how.textContent="طريقة الأداء: "+g.how;const cue=document.createElement("p");cue.className="guide-cue";cue.textContent="نصيحة: "+g.cue;const tags=document.createElement("div");tags.className="exercise-guide-tags";["ابدأ بوزن يمكنك التحكم به","حركة بطيئة ومنضبطة"].forEach(t=>{const s=document.createElement("span");s.textContent=t;tags.append(s)});copy.append(kicker,title,equipment,how,cue,tags);wrap.append(img,copy);return wrap}
+function buildExerciseGuide(name){const g=getExerciseGuide(name);const wrap=document.createElement("section");wrap.className="exercise-guide";const img=document.createElement("img");img.className="exercise-guide-photo";const exactPhoto=getExercisePhoto(name);img.alt="صورة التمرين المطابقة: "+name;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";if(exactPhoto){img.src=exactPhoto;img.onerror=()=>{img.onerror=null;img.src="https://images.pexels.com/photos/5327486/pexels-photo-5327486.jpeg?auto=compress&cs=tinysrgb&w=1000";};}else{img.style.display="none";}const copy=document.createElement("div");copy.className="exercise-guide-copy";const kicker=document.createElement("div");kicker.className="exercise-guide-kicker";kicker.textContent="EXERCISE GUIDE · شرح التمرين";const title=document.createElement("h4");title.textContent="العضلة المستهدفة: "+g.muscle;const equipment=document.createElement("p");equipment.textContent="الجهاز: "+g.equipment;const how=document.createElement("p");how.textContent="طريقة الأداء: "+g.how;const cue=document.createElement("p");cue.className="guide-cue";cue.textContent="نصيحة: "+g.cue;const tags=document.createElement("div");tags.className="exercise-guide-tags";["ابدأ بوزن يمكنك التحكم به","حركة بطيئة ومنضبطة"].forEach(t=>{const s=document.createElement("span");s.textContent=t;tags.append(s)});copy.append(kicker,title,equipment,how,cue,tags);wrap.append(img,copy);return wrap}
 
 function renderWorkout(){document.getElementById("dayTitle").textContent="تمارين "+current;document.getElementById("exerciseCount").textContent=data[current].length+" EXERCISES";const box=document.getElementById("exercises");box.innerHTML="";data[current].forEach((ex,i)=>{const card=document.createElement("article");card.className="exercise";const top=document.createElement("div");top.className="ex-top";const info=document.createElement("div");const n=document.createElement("div");n.className="ex-name";n.textContent=ex.name;const m=document.createElement("div");m.className="ex-meta";m.textContent="3 جولات تدريبية · سجل أداءك";info.append(n,m);const del=document.createElement("button");del.className="delete";del.textContent="×";del.title="حذف التمرين";del.onclick=()=>{if(confirm("هل تريد حذف هذا التمرين؟")){data[current].splice(i,1);save();renderWorkout()}};top.append(info,del);card.append(top);card.append(buildExerciseGuide(ex.name));const fields=document.createElement("div");fields.className="machine-fields";const nameInput=document.createElement("input");nameInput.className="edit-field";nameInput.value=ex.name;nameInput.placeholder="اسم التمرين";nameInput.setAttribute("aria-label","اسم التمرين");nameInput.onchange=()=>{ex.name=nameInput.value.trim()||"تمرين جديد";save();renderWorkout()};const machineInput=document.createElement("input");machineInput.className="edit-field";machineInput.value=ex.machineName||"";machineInput.placeholder="اسم الجهاز (اختياري)";machineInput.setAttribute("aria-label","اسم الجهاز");machineInput.onchange=()=>{ex.machineName=machineInput.value.trim();save()};fields.append(nameInput,machineInput);card.append(fields);const labels=document.createElement("div");labels.className="set-head";labels.innerHTML="<span>الجولة</span><span>الوزن (كجم)</span><span>العدات</span>";card.append(labels);ex.sets.forEach((s,j)=>{const row=document.createElement("div");row.className="set-row";const no=document.createElement("span");no.className="set-no";no.textContent="0"+(j+1);const w=document.createElement("input");w.type="number";w.min="0";w.step=".5";w.placeholder="0";w.value=s.weight;w.setAttribute("aria-label","وزن الجولة "+(j+1));const r=document.createElement("input");r.type="number";r.min="0";r.placeholder="0";r.value=s.reps;r.setAttribute("aria-label","عدات الجولة "+(j+1));w.oninput=()=>{s.weight=w.value;save()};r.oninput=()=>{s.reps=r.value;save()};row.append(no,w,r);card.append(row)});box.append(card)});}
 function addExercise(){const n=prompt("اكتب اسم التمرين الجديد:");if(!n||!n.trim())return;data[current].push(makeEx(n.trim()));save();renderWorkout()}
