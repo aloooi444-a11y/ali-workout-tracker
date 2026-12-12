@@ -310,6 +310,47 @@ header{padding:0 2px 18px;border-bottom:1px solid #d5bd7a20}
 .exercise-guide-tags span{font-size:9px;color:#b9c6b5;border:1px solid #3e4b3d;border-radius:20px;padding:4px 7px}
 @media(max-width:520px){.exercise-guide{grid-template-columns:105px minmax(0,1fr);gap:10px;padding:8px}.exercise-guide-photo{min-height:125px}.exercise-guide-copy h4{font-size:12px}.exercise-guide-copy p{font-size:10px;line-height:1.7}}
 
+
+/* Screenshot-inspired training board: five workout columns, compact gold controls */
+#workout .training-cover{min-height:150px;grid-template-columns:1fr .75fr;margin-bottom:17px;border-color:#66522e;background:linear-gradient(110deg,#080909,#17140e 65%,#282013)}
+#workout .training-cover-photo{min-height:150px;max-height:170px}
+#workout .training-cover-copy{padding:18px 22px}
+#workout .training-cover-copy h2{font-size:clamp(22px,3vw,34px);margin:7px 0}
+#workout .training-cover-copy p{font-size:11px}
+#workout .cover-stats{margin-top:10px}
+#workout .training-heading{padding:0 4px;margin-bottom:10px}
+#workout .training-heading h2{font-size:20px}
+#workout .training-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;overflow:visible;padding:4px 0 13px}
+#workout .training-days .day{min-width:0;flex:auto;text-align:center;font-size:14px;padding:12px 5px}
+#workout .training-summary{border-right:3px solid var(--gold);background:linear-gradient(100deg,#171713,#101211);margin-bottom:12px}
+#workout .workout-layout{display:block}
+#workout .training-panel{padding:12px;background:transparent;border:0}
+#workout #exercises{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch}
+#workout .exercise{display:flex;flex-direction:column;min-width:0;margin:0;padding:9px;border:1px solid #51452f;border-radius:15px;background:linear-gradient(155deg,#17202a,#111316 48%,#171713);box-shadow:0 8px 22px #0006}
+#workout .exercise:before{width:2px}
+#workout .ex-top{min-height:43px;align-items:center}
+#workout .ex-name{font-size:13px;line-height:1.5}
+#workout .ex-meta{font-size:9px}
+#workout .exercise-guide{display:flex;flex-direction:column;gap:0;margin:8px 0;padding:0;overflow:hidden;border:1px solid #4b4638;border-radius:11px;background:#101214}
+#workout .exercise-guide-photo{height:138px;min-height:138px;max-height:138px;width:100%;object-fit:cover;border-radius:0;filter:brightness(.82) saturate(.78)}
+#workout .exercise-guide-copy{padding:9px}
+#workout .exercise-guide-kicker{font-size:8px}
+#workout .exercise-guide-copy h4{font-size:11px;margin:4px 0}
+#workout .exercise-guide-copy p{font-size:9px;line-height:1.65;margin:4px 0}
+#workout .exercise-guide-tags{display:none}
+#workout .machine-fields{grid-template-columns:1fr;gap:6px;margin:7px 0}
+#workout .edit-field{padding:8px 9px;font-size:10px}
+#workout .set-head,#workout .set-row{grid-template-columns:38px 1fr 1fr;gap:5px}
+#workout .set-head{font-size:9px;margin:8px 0 5px}
+#workout .set-row{margin:5px 0}
+#workout .set-row input{padding:8px 4px;font-size:11px}
+#workout .set-no{font-size:10px}
+#workout .add-btn{margin-top:10px;border:1px solid #cba75d;background:linear-gradient(120deg,#302719,#17140e);color:#f0d99d}
+#workout .save-msg{font-size:10px}
+@media(max-width:1100px){#workout #exercises{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){#workout .training-cover{grid-template-columns:1fr;min-height:0}#workout .training-cover-photo{min-height:125px;max-height:125px}#workout .training-cover-copy{padding:14px 17px}#workout .cover-signature{display:none}#workout .training-days{grid-template-columns:repeat(5,minmax(66px,1fr));overflow-x:auto}#workout #exercises{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#workout .exercise{padding:7px}#workout .exercise-guide-photo{height:112px;min-height:112px;max-height:112px}#workout .exercise-guide-copy{padding:7px}#workout .exercise-guide-copy p{font-size:8px}}
+@media(max-width:390px){#workout #exercises{grid-template-columns:1fr}#workout .exercise-guide{display:grid;grid-template-columns:115px minmax(0,1fr)}#workout .exercise-guide-photo{height:100%;min-height:125px;max-height:150px}#workout .exercise-guide-copy p{font-size:9px}}
+
 </style></head>
 <body><div class="shell">
 <header><div class="identity"><div class="crest">⚜</div><div><div class="wordmark">ALI</div><div class="word-sub">GOLD STANDARD TRAINING</div></div></div><div class="header-right"><div class="status-pill">✦ TRAIN WITH PURPOSE</div><div class="avatar">A</div></div></header>
