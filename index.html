@@ -313,7 +313,7 @@ header{padding:0 2px 18px;border-bottom:1px solid #d5bd7a20}
 </style></head>
 <body><div class="shell">
 <header><div class="identity"><div class="crest">⚜</div><div><div class="wordmark">ALI</div><div class="word-sub">GOLD STANDARD TRAINING</div></div></div><div class="header-right"><div class="status-pill">✦ TRAIN WITH PURPOSE</div><div class="avatar">A</div></div></header>
-<nav class="navbar"><button class="nav-btn active" data-view="home" onclick="showView('home')">الرئيسية</button><button class="nav-btn" data-view="workout" onclick="showView('workout')">التدريب</button><button class="nav-btn" data-view="profile" onclick="showView('profile')">الإعدادات</button></nav>
+<nav class="navbar"><button class="nav-btn active" data-view="home" onclick="showView('home')">الرئيسية</button><button class="nav-btn" data-view="workout" onclick="showView('workout')">التدريب</button><button class="nav-btn" data-view="weight" onclick="showView('weight')">سجل الوزن</button><button class="nav-btn" data-view="profile" onclick="showView('profile')">الإعدادات</button></nav>
 <section class="view active" id="home">
 <div class="home-dashboard">
   <div class="home-welcome">
@@ -327,7 +327,8 @@ header{padding:0 2px 18px;border-bottom:1px solid #d5bd7a20}
     <div class="home-motivation-mark">ALI / PERFORMANCE</div>
   </div>
 </div>
-<div class="weight-dashboard">
+</section>
+<section class="view" id="weight"><div class="weight-dashboard">
   <div class="weight-intro"><span class="tiny-label">⚜ PERSONAL BODY LOG</span><h2>سجل وزنك، وراقب تطورك.</h2><p>مساحة خاصة لتوثيق وزنك ومتابعة تغيّره مع الوقت.</p></div>
   <div class="weight-entry-card">
     <div class="weight-entry-head"><div><span class="weight-kicker">YOUR BODY WEIGHT</span><h3>تسجيل الوزن</h3><p>أدخل قراءة اليوم بالكيلوغرام</p></div><div class="weight-symbol">⚖</div></div>
@@ -344,7 +345,7 @@ header{padding:0 2px 18px;border-bottom:1px solid #d5bd7a20}
 <section class="view training-view" id="workout"><div class="training-cover"><div class="training-cover-photo"><img src="https://images.unsplash.com/photo-1646072508462-a802209a16f3?auto=format&fit=crop&w=1600&q=90" alt="رياضي يؤدي تمرين السكوات بوزن ثقيل داخل صالة الحديد" loading="lazy"><span class="cover-photo-tag">REAL GYM • REAL WORK</span></div><div class="training-cover-copy"><span class="training-overline">⚡ ALI PERFORMANCE CLUB</span><h2>ادخل وضع<br><em>التحدّي.</em></h2><p>خطتك اليومية جاهزة. اختر مجموعتك وابدأ أول جولة.</p><div class="cover-stats"><span><b>05</b> DAYS</span><span><b>03</b> SETS</span><span><b>100%</b> FOCUS</span></div></div><div class="cover-signature">⚜ ALI / TRAINING LOG</div></div><div class="training-heading"><div><span class="tiny-label">CHOOSE YOUR SPLIT</span><h2>برنامج التمارين</h2><p>حدد يوم التدريب لعرض تمارينك</p></div><div class="training-weekmark">WEEKLY<br><b>PROGRAM</b></div></div><div class="day-grid training-days" id="days"></div><div class="training-summary"><div class="training-summary-label"><span class="training-dot"></span><span id="dayTitle">تمارين الدفع</span></div><span class="counter" id="exerciseCount">0 EXERCISES</span></div><div class="workout-layout"><main class="training-panel"><div id="exercises"></div><button class="add-btn" onclick="addExercise()">＋ إضافة تمرين جديد</button><div class="save-msg" id="status">يتم حفظ بياناتك تلقائياً على هذا الجهاز</div></main></div><div class="training-footnote">⚜ ALI TRAINING LOG <span>·</span> CONSISTENCY IS EVERYTHING</div></section>
 
 <section class="view" id="profile"><div class="panel profile-brand"><div class="crest">⚜</div><h2>ALI</h2><p>GOLD STANDARD TRAINING</p><p>تطبيقك الشخصي لمتابعة تمارينك وأوزانك.</p><button class="danger-btn" onclick="resetData()">إعادة بيانات التمارين الافتراضية</button></div></section>
-<nav class="bottom-nav"><button class="active" data-view="home" onclick="showView('home')"><span>⌂</span>الرئيسية</button><button data-view="workout" onclick="showView('workout')"><span>✦</span>التدريب</button><button data-view="profile" onclick="showView('profile')"><span>⚙</span>الإعدادات</button></nav>
+<nav class="bottom-nav"><button class="active" data-view="home" onclick="showView('home')"><span>⌂</span>الرئيسية</button><button data-view="workout" onclick="showView('workout')"><span>✦</span>التدريب</button><button data-view="weight" onclick="showView('weight')"><span>⚖</span>الوزن</button><button data-view="profile" onclick="showView('profile')"><span>⚙</span>الإعدادات</button></nav>
 <div class="footer">⚜ ALI · GOLD STANDARD TRAINING · BUILT BY DISCIPLINE</div></div>
 <script>
 const plans={"دفع":["صدر عالي","صدر مستوي","تجميع صدر","أكتاف أمامي دفع","ترايسيس 1","ترايسيس 2","بطن"],"سحب":["ظهر رأسي 1","ظهر رأسي 2","ظهر أفقي","بايسيس 1","بايسيس 2","أكتاف خلفية","سواعد / مثلثات"],"رجلين":["أكتاف جانبي","رجلين سكوات","رجلين أمامية","أرداف","رجل خلفية","بطات جالس","بطن"],"علوي":["صدر عالي","ظهر أفقي","صدر مستوي","ظهر رأسي","أكتاف جانبي","ترايسيس","بايسيس"],"سفلي":["أكتاف جانبي","رجلين مركب (دفع)","رجلين أمامي عزل","رجل خلفية","بطات واقف","سواعد / مثلثات","بطن"]};
