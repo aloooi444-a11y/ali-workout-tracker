@@ -353,10 +353,40 @@ header{padding:0 2px 18px;border-bottom:1px solid #d5bd7a20}
 
 
 .exercise-photo-missing{min-height:170px;display:grid;place-items:center;background:linear-gradient(145deg,#211c12,#101211);border:1px dashed #80683a;border-radius:12px;color:#d5b66f;font-size:12px;text-align:center;padding:18px}
+
+.nutrition-hero{min-height:225px;position:relative;overflow:hidden;border:1px solid #57472b;border-radius:22px;background:#12130f;margin:3px 0 17px;display:flex;align-items:center}
+.nutrition-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.38) saturate(.65)}
+.nutrition-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090a09f5,#090a09b8 55%,#090a0920)}
+.nutrition-hero-copy{position:relative;z-index:1;padding:28px;max-width:540px}
+.nutrition-kicker{font:9px Manrope,sans-serif;letter-spacing:2px;color:#d9bc72}
+.nutrition-hero h2{font:800 clamp(30px,5vw,44px)/1.1 Manrope,sans-serif;margin:12px 0;color:#fff3d8}
+.nutrition-hero h2 em{color:#e6c779;font-style:normal}.nutrition-hero p{color:#d0c8b8;font-size:12px;max-width:390px}
+.nutrition-targets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.nutrition-targets article,.nutrition-total-grid>div{border:1px solid #403723;border-radius:15px;background:linear-gradient(145deg,#1b1b16,#111312);padding:15px}
+.nutrition-targets small,.nutrition-total-grid small{display:block;font:9px Manrope,sans-serif;letter-spacing:1.3px;color:#b89a5b}
+.nutrition-targets strong{display:block;font:800 23px Manrope,sans-serif;color:#f1d99d;margin:5px 0}
+.nutrition-targets span,.nutrition-total-grid span{font-size:10px;color:#92928a}
+.nutrition-intro{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:18px 2px 13px}
+.nutrition-intro h3,.nutrition-snack h3{font-size:18px;margin:5px 0}.nutrition-intro p,.nutrition-snack p{font-size:11px;color:#9b9a91;margin:0}
+.nutrition-pill{border:1px solid #5a492a;border-radius:30px;padding:7px 10px;color:#e4c77e;font:9px Manrope,sans-serif;white-space:nowrap}
+.nutrition-meals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nutrition-meal{overflow:hidden;border:1px solid #3a3528;border-radius:17px;background:linear-gradient(145deg,#191b18,#101211)}
+.nutrition-meal>img{width:100%;height:145px;object-fit:cover;display:block;filter:brightness(.78) saturate(.78)}
+.nutrition-meal-body{padding:13px}.nutrition-meal-body>span{font:9px Manrope,sans-serif;color:#c9aa64;letter-spacing:1.3px}
+.nutrition-meal h4{font-size:16px;margin:6px 0}.nutrition-meal p{font-size:12px;color:#d0cabb;line-height:1.7;margin:0 0 7px}
+.nutrition-meal small{font-size:10px;color:#92928a}.nutrition-meal label,.nutrition-snack-fields label{display:block;font-size:10px;color:#cbb77f;margin:8px 0 5px}
+.nutrition-select,.nutrition-snack-fields input{width:100%;background:#0b0d0c;color:#f5e8c9;border:1px solid #5a492a;border-radius:9px;padding:10px;font:12px 'IBM Plex Sans Arabic'}
+.nutrition-snack{margin-top:13px;display:grid;grid-template-columns:1fr 220px;gap:18px;align-items:center}
+.nutrition-snack-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nutrition-calculator{margin-top:13px}
+.nutrition-total-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.nutrition-total-grid strong{display:block;font:800 23px Manrope,sans-serif;color:#f1d99d;margin:5px 0}
+.nutrition-note{margin-top:13px;padding:12px;border:1px solid #6c512b;border-radius:11px;background:#211b10;color:#d7c79f;font-size:10px;line-height:1.8}
+.nutrition-footer-note{text-align:center;color:#8c8779;font-size:10px;padding:17px}
+@media(max-width:800px){.nutrition-hero{min-height:185px}.nutrition-hero-copy{padding:20px}.nutrition-targets{gap:7px}.nutrition-targets article{padding:11px 8px}.nutrition-targets strong{font-size:19px}.nutrition-meals{grid-template-columns:1fr 1fr;gap:8px}.nutrition-meal>img{height:110px}.nutrition-meal-body{padding:9px}.nutrition-meal p{font-size:10px}.nutrition-snack{grid-template-columns:1fr}.nutrition-total-grid{grid-template-columns:1fr 1fr}.nutrition-intro h3{font-size:16px}}
 </style></head>
 <body><div class="shell">
 <header><div class="identity"><div class="crest">⚜</div><div><div class="wordmark">ALI</div><div class="word-sub">GOLD STANDARD TRAINING</div></div></div><div class="header-right"><div class="status-pill">✦ TRAIN WITH PURPOSE</div><div class="avatar">A</div></div></header>
-<nav class="navbar"><button class="nav-btn active" data-view="home" onclick="showView('home')">الرئيسية</button><button class="nav-btn" data-view="workout" onclick="showView('workout')">التدريب</button><button class="nav-btn" data-view="weight" onclick="showView('weight')">سجل الوزن</button><button class="nav-btn" data-view="profile" onclick="showView('profile')">الإعدادات</button></nav>
+<nav class="navbar"><button class="nav-btn active" data-view="home" onclick="showView('home')">الرئيسية</button><button class="nav-btn" data-view="workout" onclick="showView('workout')">التدريب</button><button class="nav-btn" data-view="weight" onclick="showView('weight')">سجل الوزن</button><button class="nav-btn" data-view="nutrition" onclick="showView('nutrition')">التغذية</button><button class="nav-btn" data-view="profile" onclick="showView('profile')">الإعدادات</button></nav>
 <section class="view active" id="home">
 <div class="home-dashboard">
   <div class="home-welcome">
@@ -387,8 +417,22 @@ header{padding:0 2px 18px;border-bottom:1px solid #d5bd7a20}
 </div></section>
 <section class="view training-view" id="workout"><div class="training-cover"><div class="training-cover-photo"><img src="https://images.unsplash.com/photo-1646072508462-a802209a16f3?auto=format&fit=crop&w=1600&q=90" alt="رياضي يؤدي تمرين السكوات بوزن ثقيل داخل صالة الحديد" loading="lazy"><span class="cover-photo-tag">REAL GYM • REAL WORK</span></div><div class="training-cover-copy"><span class="training-overline">⚡ ALI PERFORMANCE CLUB</span><h2>ادخل وضع<br><em>التحدّي.</em></h2><p>خطتك اليومية جاهزة. اختر مجموعتك وابدأ أول جولة.</p><div class="cover-stats"><span><b>05</b> DAYS</span><span><b>03</b> SETS</span><span><b>100%</b> FOCUS</span></div></div><div class="cover-signature">⚜ ALI / TRAINING LOG</div></div><div class="training-heading"><div><span class="tiny-label">CHOOSE YOUR SPLIT</span><h2>برنامج التمارين</h2><p>حدد يوم التدريب لعرض تمارينك</p></div><div class="training-weekmark">WEEKLY<br><b>PROGRAM</b></div></div><div class="day-grid training-days" id="days"></div><div class="training-summary"><div class="training-summary-label"><span class="training-dot"></span><span id="dayTitle">تمارين الدفع</span></div><span class="counter" id="exerciseCount">0 EXERCISES</span></div><div class="workout-layout"><main class="training-panel"><div id="exercises"></div><button class="add-btn" onclick="addExercise()">＋ إضافة تمرين جديد</button><div class="save-msg" id="status">يتم حفظ بياناتك تلقائياً على هذا الجهاز</div></main></div><div class="training-footnote">⚜ ALI TRAINING LOG <span>·</span> CONSISTENCY IS EVERYTHING</div></section>
 
-<section class="view" id="profile"><div class="panel profile-brand"><div class="crest">⚜</div><h2>ALI</h2><p>GOLD STANDARD TRAINING</p><p>تطبيقك الشخصي لمتابعة تمارينك وأوزانك.</p><button class="danger-btn" onclick="resetData()">إعادة بيانات التمارين الافتراضية</button></div></section>
-<nav class="bottom-nav"><button class="active" data-view="home" onclick="showView('home')"><span>⌂</span>الرئيسية</button><button data-view="workout" onclick="showView('workout')"><span>✦</span>التدريب</button><button data-view="weight" onclick="showView('weight')"><span>⚖</span>الوزن</button><button data-view="profile" onclick="showView('profile')"><span>⚙</span>الإعدادات</button></nav>
+
+<section class="view" id="nutrition">
+ <div class="nutrition-hero"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=85" alt="وجبة صحية متوازنة" loading="lazy"><div class="nutrition-hero-copy"><span class="nutrition-kicker">⚜ ALI FITNESS CLUB · NUTRITION</span><h2>Fuel your<br><em>performance.</em></h2><p>خطة غذائية مرنة للتنشيف، مع تبديل الرز والبطاطس وحساب وجباتك.</p></div></div>
+ <div class="nutrition-targets"><article><small>DAILY CALORIES</small><strong>1,800</strong><span>سعرة حرارية</span></article><article><small>PROTEIN</small><strong>180 g</strong><span>بروتين</span></article><article><small>CARBS / FAT</small><strong>180 / 40</strong><span>كارب / دهون (غ)</span></article></div>
+ <div class="nutrition-intro"><div><span class="nutrition-kicker">YOUR DAILY PLAN</span><h3>جدول الوجبات</h3><p>عدّل اختيار الكربوهيدرات، وسجّل الكميات الفعلية.</p></div><span class="nutrition-pill">FLEXIBLE PLAN</span></div>
+ <div class="nutrition-meals">
+  <article class="nutrition-meal"><img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=80" alt="بيض للفطور" loading="lazy"><div class="nutrition-meal-body"><span>08:00 AM · BREAKFAST</span><h4>الفطور</h4><p>4 بيضات مسلوقة · قهوة بدون سكر</p><small>القيم تقريبية للبيض كبير الحجم.</small></div></article>
+  <article class="nutrition-meal"><img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=900&q=80" alt="دجاج ورز" loading="lazy"><div class="nutrition-meal-body"><span>01:00 PM · LUNCH</span><h4>الغداء</h4><p>200 غ صدر دجاج مطبوخ · 160 غ زبادي يوناني</p><label for="lunchCarb">اختر الكربوهيدرات</label><select id="lunchCarb" class="nutrition-select" onchange="updateNutrition()"><option value="rice">150 غ رز مطبوخ</option><option value="potato">220 غ بطاطس مسلوقة</option></select></div></article>
+  <article class="nutrition-meal"><img src="https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=900&q=80" alt="شوفان وزبدة فول سوداني" loading="lazy"><div class="nutrition-meal-body"><span>05:30 PM · PRE-WORKOUT</span><h4>قبل التمرين</h4><p>30 غ شوفان · 10 غ زبدة فول سوداني · 200 مل حليب بروتين سادة</p><small>قبل التمرين بساعة إلى ساعة ونصف.</small></div></article>
+  <article class="nutrition-meal"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80" alt="وجبة عشاء صحية" loading="lazy"><div class="nutrition-meal-body"><span>AFTER WORKOUT · DINNER</span><h4>العشاء</h4><p>150 غ صدر دجاج مطبوخ · سلطة</p><label for="dinnerCarb">اختر الكربوهيدرات</label><select id="dinnerCarb" class="nutrition-select" onchange="updateNutrition()"><option value="potato">200 غ بطاطس مسلوقة</option><option value="rice">150 غ رز مطبوخ</option><option value="none">بدون نشويات إضافية</option></select></div></article>
+ </div>
+ <div class="nutrition-snack panel"><div><span class="nutrition-kicker">FLEXIBLE SNACK</span><h3>سناك مرن</h3><p>قطعة شوكولاتة بحجم كيت كات تقريباً. استبدل التقدير بقيم غلاف المنتج.</p></div><div class="nutrition-snack-fields"><label>سعرات السناك<input id="snackKcal" type="number" min="0" value="105" oninput="updateNutrition()"></label><label>بروتين السناك (غ)<input id="snackProtein" type="number" min="0" step=".1" value="1.5" oninput="updateNutrition()"></label></div></div>
+ <div class="nutrition-calculator panel"><div class="nutrition-intro"><div><span class="nutrition-kicker">LIVE TRACKER</span><h3>ملخص اليوم</h3><p>تقديري ويتغير حسب اختياراتك والمدخلات.</p></div><span class="nutrition-pill">AUTO CALC</span></div><div class="nutrition-total-grid"><div><small>CALORIES</small><strong id="nCalories">—</strong><span>من 1800</span></div><div><small>PROTEIN</small><strong id="nProtein">—</strong><span>من 180 غ</span></div><div><small>CARBS</small><strong id="nCarbs">—</strong><span>من 180 غ*</span></div><div><small>FAT</small><strong id="nFat">—</strong><span>من 40 غ*</span></div></div><div class="nutrition-note">مهم: كربوهيدرات ودهون الزبادي والحليب لم تُدرج لعدم توفر الملصق الكامل. أدخلها عند توفرها؛ لذلك المجاميع غير نهائية.</div></div>
+ <div class="nutrition-footer-note">⚜ وزن الدجاج والرز والبطاطس بعد الطبخ. بدّل مصادر الكربوهيدرات ولا تجمع البديلين في الوجبة نفسها.</div>
+</section><section class="view" id="profile"><div class="panel profile-brand"><div class="crest">⚜</div><h2>ALI</h2><p>GOLD STANDARD TRAINING</p><p>تطبيقك الشخصي لمتابعة تمارينك وأوزانك.</p><button class="danger-btn" onclick="resetData()">إعادة بيانات التمارين الافتراضية</button></div></section>
+<nav class="bottom-nav"><button class="active" data-view="home" onclick="showView('home')"><span>⌂</span>الرئيسية</button><button data-view="workout" onclick="showView('workout')"><span>✦</span>التدريب</button><button data-view="weight" onclick="showView('weight')"><span>⚖</span>الوزن</button><button data-view="nutrition" onclick="showView('nutrition')"><span>🥗</span>التغذية</button><button data-view="profile" onclick="showView('profile')"><span>⚙</span>الإعدادات</button></nav>
 <div class="footer">⚜ ALI · GOLD STANDARD TRAINING · BUILT BY DISCIPLINE</div></div>
 <script>
 const plans={"دفع":["صدر عالي","صدر مستوي","تجميع صدر","أكتاف أمامي دفع","ترايسيس 1","ترايسيس 2","بطن"],"سحب":["ظهر رأسي 1","ظهر رأسي 2","ظهر أفقي","بايسيس 1","بايسيس 2","أكتاف خلفية","سواعد / مثلثات"],"رجلين":["أكتاف جانبي","رجلين سكوات","رجلين أمامية","أرداف","رجل خلفية","بطات جالس","بطن"],"علوي":["صدر عالي","ظهر أفقي","صدر مستوي","ظهر رأسي","أكتاف جانبي","ترايسيس","بايسيس"],"سفلي":["أكتاف جانبي","رجلين مركب (دفع)","رجلين أمامي عزل","رجل خلفية","بطات واقف","سواعد / مثلثات","بطن"]};
@@ -398,7 +442,27 @@ function makeEx(name){return{name,machineName:"",sets:[{weight:"",reps:""},{weig
 function normalize(){Object.keys(plans).forEach(d=>{if(!Array.isArray(data[d]))data[d]=plans[d].map(makeEx);data[d]=data[d].map(x=>({name:x.name||"تمرين جديد",machineName:x.machineName||"",sets:[0,1,2].map(i=>x.sets&&x.sets[i]?{weight:x.sets[i].weight??"",reps:x.sets[i].reps??""}:{weight:"",reps:""})}))})}
 function save(){localStorage.setItem("aliWorkoutData",JSON.stringify(data));const s=document.getElementById("status");if(s)s.textContent="✓ تم حفظ بياناتك تلقائياً";updateStats()}
 
-function showView(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===v));document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===v));if(v==="workout")renderWorkout();window.scrollTo({top:0,behavior:"smooth"})}
+
+function updateNutrition(){
+ const n=id=>{const el=document.getElementById(id);return el?Number(el.value)||0:0};
+ const lunch=document.getElementById("lunchCarb")?.value||"rice";
+ const dinner=document.getElementById("dinnerCarb")?.value||"potato";
+ const foods=[
+ {k:288,p:25.2,c:1.4,f:19.2},{k:330,p:62,c:0,f:7.2},
+ lunch==="rice"?{k:195,p:4,c:42.3,f:.4}:{k:191,p:4.2,c:44,f:.2},
+ {k:106,p:16,c:0,f:0},{k:117,p:5.1,c:19.9,f:2.1},
+ {k:116,p:20,c:0,f:0},{k:59,p:2.5,c:2,f:5},{k:248,p:46.5,c:0,f:5.4},
+ dinner==="rice"?{k:195,p:4,c:42.3,f:.4}:dinner==="potato"?{k:174,p:3.8,c:40,f:.2}:{k:0,p:0,c:0,f:0},
+ {k:n("snackKcal"),p:n("snackProtein"),c:12,f:6}
+ ];
+ const t=foods.reduce((a,x)=>({k:a.k+x.k,p:a.p+x.p,c:a.c+x.c,f:a.f+x.f}),{k:0,p:0,c:0,f:0});
+ const fmt=x=>Number(x).toFixed(1).replace(".0","");
+ document.getElementById("nCalories").textContent=fmt(t.k);
+ document.getElementById("nProtein").textContent=fmt(t.p)+" g";
+ document.getElementById("nCarbs").textContent=fmt(t.c)+" g*";
+ document.getElementById("nFat").textContent=fmt(t.f)+" g*";
+}
+function showView(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===v));document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===v));if(v==="workout")renderWorkout();if(v==="nutrition")updateNutrition();window.scrollTo({top:0,behavior:"smooth"})}
 function makeDayButtons(id){const box=document.getElementById(id);if(!box)return;box.innerHTML="";Object.keys(plans).forEach(d=>{const b=document.createElement("button");b.type="button";b.className="day"+(current===d?" active":"");b.dataset.day=d;b.setAttribute("aria-pressed",current===d?"true":"false");b.innerHTML=d+"<small>"+meta[d]+"</small>";b.onclick=()=>{if(current===d)return;current=d;makeDayButtons("days");renderWorkout()};box.appendChild(b)})}
 
 const exerciseGuides={
@@ -452,5 +516,5 @@ function renderBodyWeightLog(){const history=document.getElementById("bodyWeight
 
 const today=new Date();document.getElementById("bodyWeightDate").value=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");renderBodyWeightLog();
 normalize();save();makeDayButtons("days");makeDayButtons("homeDays");renderWorkout();renderProgress()}
-normalize();save();makeDayButtons("days");makeDayButtons("homeDays");renderWorkout();
+normalize();save();makeDayButtons("days");makeDayButtons("homeDays");renderWorkout();updateNutrition();
 </script></body></html>
